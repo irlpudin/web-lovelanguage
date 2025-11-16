@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Afirmaciones amorosas para Toti 💗</title>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #ffd9e8, #ffeefa, #d8f5ff);
+        background-size: 400% 400%;
+        animation: pastel 12s ease infinite;
+        color: #b94f8c;
+        font-family: "Courier New", monospace;
+        text-align: center;
+        padding-top: 80px;
+        overflow: hidden;
+    }
+
+    @keyframes pastel {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    h1 {
+        font-size: 2.3rem;
+        margin-bottom: 40px;
+        color: #ff8ac8;
+        text-shadow: 0 0 10px #ff6eb9;
+    }
+
+    #mensaje {
+        font-size: 2rem;
+        margin: 40px auto;
+        width: 80%;
+        min-height: 60px;
+        white-space: pre-wrap;
+        line-height: 1.4;
+    }
+
+    .btn {
+        background: linear-gradient(135deg, #ff4eb5, #ff82d6);
+        color: white;
+        border: none;
+        padding: 15px 35px;
+        font-size: 1.3rem;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: 0.3s;
+        box-shadow: 0 0 20px #ff69c7;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    .btn:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 25px #ff9bdd;
+    }
+
+    .corazon {
+        position: fixed;
+        top: -10px;
+        font-size: 20px;
+        animation: caer 5s linear infinite;
+        opacity: 0.9;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.3s, color 0.3s;
+    }
+
+    @keyframes caer {
+        0% { transform: translateY(-10px) translateX(0); }
+        100% { transform: translateY(110vh) translateX(20px); }
+    }
+
+    #secreto {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(255, 95, 179, 0.9);
+        padding: 20px 30px;
+        border-radius: 15px;
+        font-size: 1.4rem;
+        color: white;
+        box-shadow: 0 0 20px #ff69c7;
+        display: none;
+        max-width: 80%;
+        animation: aparecer 0.4s ease;
+        text-align: center;
+    }
+
+    @keyframes aparecer {
+        from { opacity: 0; transform: translateX(-50%) scale(0.9); }
+        to { opacity: 1; transform: translateX(-50%) scale(1); }
+    }
+
+    #miMusica {
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Afirmaciones amorosas para Toti 💗</h1>
+
+<div id="mensaje">Tocá “Generar” para recibir de mi amor</div>
+
+<button class="btn" onclick="nuevaFrase()">Generar 💘</button>
+
+<div id="secreto">
+    ¿me darías el honor de ser tu novio? 💖
+</div>
+
+<!-- Música local -->
+<audio id="miMusica" src="do you think you could love me.mp3"></audio>
+
+<script>
+const frases = [
+    "Toshiro, gracias.",
+    "Cada mensaje tuyo me hace feliz.",
+    "Estoy orgulloso de vos.",
+    "Hoy lo hiciste bien.",
+    "Gracias por esforzarte.",
+    "Gracias por existir.",
+    "Sos una persona increíble.",
+    "Siempre creo en vos.",
+    "Te merecés cosas hermosas.",
+    "Sos más fuerte de lo que pensás.",
+    "Tu sonrisa ilumina todo.",
+    "Estoy feliz de tenerte en mi vida.",
+    "Gracias por haberme encontrado.",
+    "Enamoraste a un programador.",
+    "Sabes que me gustas, ¿cierto?",
+    "Me recordas a las canciones lentas que me relajan.",
+    "Tu presencia me calma",
+    "Gracias por quedarte.",
+    "Adoro cada pequeño detalle tuyo.",
+    "Amo que ames a los minions.",
+    "Siempre te recuerdo en pequeñas cosas.",
+    "Me inspiras a ser mi mejor versión.",
+    "Daría todo para verte feliz.",
+    "Tu sonrisa ilumina mi vida.",
+    "Me siento seguro a tu lado.",
+    "Sos valiente.",
+    "Vales la pena.",
+    "Me haces sentir amado.",
+    "Me encanta tu forma de ser.",
+    "Cada día me siento más cercano a vos.",
+    "Me gusta lo competitivo que sos al jugar.",
+    "Me haces sentir escuchado.",
+    "Me haces sentir comprendido.",
+    "Me encanta escucharte hablar.",
+    "Me encanta despertar a tu lado.",
+    "Me encanta cómo me entendés.",
+    "Me encanta que me haces reír.",
+    "Me haces feliz.",
+    "Me alegra poder estar a tu lado.",
+    "Me hace feliz verte feliz.",
+    "Me siento amado gracias a vos.",
+    "Sos único.",
+    "Sos irreemplazable.",
+    "Adoro cada gesto tuyo, hasta el más pequeño.",
+    "Hay más de 100 frases, ¿sabes?",
+    "Te dedico la canción.",
+    "Me esmero en expresarte mi amor.",
+    "Me siento seguro a tu lado.",
+    "Tus abrazos son mi lugar seguro.",
+    "Sos mi refugio y mi calma.",
+    "Me haces sentir completo.",
+    "Me haces sentir vivo.",
+    "Me haces sonreír.",
+    "Me haces bien.",
+    "Me enamoras cada día.",
+    "Mi corazón sonríe cada vez que te pienso.",
+    "Cada momento a tu lado es especial.",
+    "Cuando me miras todo se siente bien.",
+    "Gracias por ser vos.",
+    "Gracias por hacerme sentir especial.",
+    "Gracias por todo lo que compartimos.",
+    "Sos digno y merecedor de todo el amor.",
+    "Soy afortunado de haberte conocido.",
+    "Sos el regalo que más agradezco.",
+    "A tu lado aprendo del amor.",
+    "Sos mi persona favorita.",
+    "Te amo, estrellita."
+];
+
+let indice = 0; // Control de frases en orden
+
+// Máquina de escribir
+function escribirEfecto(texto, i = 0) {
+    const div = document.getElementById("mensaje");
+    if (i === 0) div.textContent = "";
+    if (i < texto.length) {
+        div.textContent += texto.charAt(i);
+        setTimeout(() => escribirEfecto(texto, i + 1), 50);
+    }
+}
+
+// Reproducir música local
+function reproducirMusica() {
+    const audio = document.getElementById("miMusica");
+    audio.volume = 0.5;
+    audio.play();
+}
+
+// Generar frase y reproducir música
+function nuevaFrase() {
+    if (indice < frases.length) {
+        escribirEfecto(frases[indice]);
+        indice++;
+        reproducirMusica();
+    } else {
+        escribirEfecto("Ya viste todas mis afirmaciones de amor. Tocá algún corazón 💖");
+        reproducirMusica();
+    }
+}
+
+// Mostrar mensaje secreto
+function mostrarSecreto() {
+    const box = document.getElementById("secreto");
+    box.style.display = "block";
+    setTimeout(() => { box.style.display = "none"; }, 7000);
+}
+
+// Corazones cayendo
+function crearCorazon() {
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.textContent = "💗";
+
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.fontSize = (20 + Math.random() * 20) + "px";
+    corazon.style.color = `hsl(${Math.random()*360}, 80%, 70%)`;
+    corazon.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+    corazon.onclick = () => {
+        if (indice >= frases.length && !document.getElementById("corazonEspecial")) {
+            // Corazón especial grande
+            const especial = document.createElement("div");
+            especial.id = "corazonEspecial";
+            especial.textContent = "💖";
+            especial.style.position = "fixed";
+            especial.style.top = "40%";
+            especial.style.left = "50%";
+            especial.style.transform = "translate(-50%, -50%) scale(2)";
+            especial.style.fontSize = "120px";
+            especial.style.color = "#ff1aff";
+            especial.style.cursor = "pointer";
+            especial.style.textShadow = "0 0 30px #ff69c7, 0 0 50px #ff9bdd";
+            especial.onclick = mostrarSecreto;
+            document.body.appendChild(especial);
+        } else {
+            // Mensaje amoroso aleatorio al tocar corazón
+            const msg = frases[Math.floor(Math.random() * frases.length)];
+            escribirEfecto(msg);
+        }
+        corazon.remove();
+    };
+
+    document.body.appendChild(corazon);
+
+    setTimeout(() => corazon.remove(), 7000);
+}
+
+setInterval(crearCorazon, 400);
+</script>
+
+</body>
+</html>
